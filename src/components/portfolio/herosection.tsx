@@ -461,36 +461,38 @@ export const HeroSection = () => {
       {/* 3D Wireframe Shapes */}
       <WireframeShapes />
 
-      {/* ── LEFT WATERFALL (MIRRORED) ── */}
-      <div className="absolute left-0 top-0 bottom-0 w-full lg:w-[40%] pointer-events-none opacity-30 lg:opacity-70 transition-opacity duration-1000 overflow-hidden">
-        {/* Fades to solid background on the RIGHT edge (towards center) */}
+{/* ── LEFT WATERFALL (MIRRORED) ── */}
+      <div className="absolute left-0 top-0 bottom-0 w-full lg:w-[40%] pointer-events-none opacity-50 lg:opacity-85 transition-opacity duration-1000 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-background/40 to-background z-10" />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background z-10" />
-        <div className="absolute inset-0 bg-primary/10 mix-blend-overlay z-10" />
+        {/* CHANGED: Reverted to mix-blend-overlay to keep the darks truly dark */}
+        <div className="absolute inset-0 bg-primary/20 mix-blend-overlay z-10" />
 
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover scale-x-[-1]"
+          // CHANGED: Removed brightness, cranked contrast to 150 (or contrast-[1.2] if 150 is too harsh)
+          className="w-full h-full object-cover scale-x-[-1] contrast-150"
           src="/waterfall.mp4" 
         />
       </div>
 
-      {/* ── RIGHT WATERFALL (STANDARD) ── */}
-      <div className="absolute right-0 top-0 bottom-0 w-full lg:w-[40%] pointer-events-none opacity-30 lg:opacity-70 transition-opacity duration-1000 overflow-hidden">
-        {/* Fades to solid background on the LEFT edge (towards center) */}
+{/* ── RIGHT WATERFALL (STANDARD) ── */}
+      <div className="absolute right-0 top-0 bottom-0 w-full lg:w-[40%] pointer-events-none opacity-50 lg:opacity-85 transition-opacity duration-1000 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/40 to-background z-10" />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background z-10" />
-        <div className="absolute inset-0 bg-primary/10 mix-blend-overlay z-10" />
+        {/* CHANGED: Reverted to mix-blend-overlay */}
+        <div className="absolute inset-0 bg-primary/20 mix-blend-overlay z-10" />
 
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover"
+          // CHANGED: Removed brightness, cranked contrast
+          className="w-full h-full object-cover contrast-150"
           src="/waterfall.mp4" 
         />
       </div>
